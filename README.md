@@ -53,3 +53,14 @@ python3 -m unittest discover -s tests -v
 ## 许可
 
 MIT
+
+## 新增类型与标签筛选
+
+钩子类型扩到 10 类，新增「避坑警告」「挑战打卡」「身份代入」。每类带标签（涨粉/转化/共鸣/干货/娱乐），可按标签筛选：
+
+```bash
+python3 cli.py --list              # 列出全部类型及标签
+python3 cli.py --tag 干货 --topic 剪辑 --count 3
+```
+
+代码里：`generate(tag="干货", topic="剪辑")`；`by_tag("干货")` 返回该标签下的类型。`category` 与 `tag` 不能同时传。
